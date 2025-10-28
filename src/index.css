@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fuente elegante y delgada */
+@layer base {
+  body {
+    @apply bg-dark-bg text-text-primary font-sans antialiased;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    @apply transition-colors duration-300;
+  }
+}
+
+/* Componentes personalizados */
+@layer components {
+
+  /* Botón principal amarillo */
+  .btn-primary {
+    @apply bg-gradient-yellow text-dark-bg font-medium py-3.5 px-6 rounded-button shadow-button hover:shadow-glow hover:scale-[1.02] active:scale-95 transition-all duration-300;
+  }
+
+  /* Botón secundario */
+  .btn-secondary {
+    @apply bg-dark-card text-text-primary font-medium py-3.5 px-6 rounded-button shadow-button hover:bg-dark-card-light hover:scale-[1.02] active:scale-95 transition-all duration-300;
+  }
+
+  /* Tarjeta estándar con glassmorphism */
+  .card {
+    @apply bg-dark-card/80 backdrop-blur-xl rounded-card p-6 shadow-card border border-dark-border/50;
+  }
+
+  /* Tarjeta premium con efecto vidrio */
+  .card-glass {
+    @apply bg-gradient-glass backdrop-blur-xl rounded-card p-6 shadow-card border border-white/10;
+  }
+
+  /* Input estilo Bancolombia */
+  .input {
+    @apply bg-dark-card-light text-text-primary border border-dark-border/50 rounded-button px-4 py-3.5 focus:border-primary-yellow focus:shadow-glow focus:outline-none placeholder:text-text-tertiary transition-all duration-300;
+  }
+
+  /* Número grande estilo balance */
+  .balance-amount {
+    @apply text-display font-extralight text-primary-yellow tracking-tight;
+    text-shadow: 0 0 30px rgba(255, 221, 0, 0.3);
+  }
+
+  /* Label pequeño */
+  .label {
+    @apply text-small text-text-secondary font-light;
+  }
+}
+
+/* Scroll personalizado premium */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-border rounded-full;
+  transition: background-color 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-dark-card-light;
+}
+
+/* Animaciones premium */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.6s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.4s ease-out;
+}
+
+/* Efecto hover premium para cards */
+.card-hover {
+  @apply transition-all duration-300;
+}
+
+.card-hover:hover {
+  @apply shadow-card-hover -translate-y-1;
+}
+
+/* Efecto de brillo sutil */
+.shimmer {
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
